@@ -1,0 +1,66 @@
+#pragma once
+
+#include <immintrin.h>
+#include <type_traits>
+#include <cmath>
+
+namespace blastoise {
+
+    template <typename T>
+    T asum(int n, const T* x,int incx){
+
+        if(incx <=0 || n <=0 )return T(0);
+
+
+        T s1=0, s2=0,s3=0,s4=0;
+
+
+        int i = 0;
+        
+        
+
+        if(incx == 1){
+
+            __m256d mascd = _mm256_set1_pd(-0.0);
+            __m256 mascf = _mm256_set1_ps(-0.0f);
+            ;
+
+            if constexpr (std::is_same_v<T, double>){
+
+                __m256d v1 = _mm256_setzero_pd(), v2 = v1;
+
+                for(;i + 16 <= n; i+=16){
+                    v1 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+4)));
+                    v2 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+8)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+12)));
+                }
+
+                double t[4];
+                _mm256_storeu_pd(t, _mm256_add_pd(v1, v2));
+                s1 = t[0] + t[1] + t[2] + t[3];
+
+            }else if constexpr(std::is_same_v<T,float>){
+
+                __m256 v1 = _mm256_setzero_ps(), v2 = v1;
+
+                for(;i + 32 <= n; i+=32){
+                    v1 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+8)));
+                    v2 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+16)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+24)));
+                }
+
+                float t[8];
+                _mm256_storeu_ps(t, _mm256_add_ps(v1, v2));
+                s1 = t[0] + t[1] + t[2] + t[3] + t[4] + t[5] + t[6] + t[7];
+            }
+            
+        }
+
+
+        for(; i<n ; i++){
+            s1+= std::abs(x[i*incx]);
+        }
+
+
+        return s1+s2+s3+s4;
+
+    }
+}

@@ -33,9 +33,9 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [ ] Prefetch
   - [ ] Threads
 - [ ] `dsdot` e `sdsdot`
-- [ ] `asum`
-  - [ ] 4 acumuladores
-  - [ ] SIMD
+- [x] `asum`
+  - [x] 4 acumuladores
+  - [x] SIMD
 - [ ] `iamax`
   - [ ] SIMD com índices
 - [ ] `nrm2`
