@@ -1,5 +1,5 @@
 CMakeLists.txt
-comannds.txt
+comands.txt
 bench/
 build/
 tests/
