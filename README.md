@@ -21,8 +21,8 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [x] SIMD explícito
   - [ ] Threads para vetores grandes
 - [x] `scal`
-  - [ ] Ignorar `inc <= 0`
-  - [ ] SIMD explícito
+  - [x] Ignorar `inc <= 0`
+  - [x] SIMD explícito
 - [x] `copy`
   - [ ] Stores não temporais para vetores grandes
 - [x] `swap`
