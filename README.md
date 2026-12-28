@@ -18,7 +18,7 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 ## 1. Level 1 (vetor-vetor)
  
 - [x] `axpy`
-  - [ ] SIMD explícito
+  - [x] SIMD explícito
   - [ ] Threads para vetores grandes
 - [x] `scal`
   - [ ] Ignorar `inc <= 0`
@@ -32,7 +32,7 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [x] SIMD para `float` e `double`
   - [ ] Prefetch
   - [ ] Threads
-- [ ] `dsdot` e `sdsdot`
+- [x] `dsdot` e `sdsdot`
 - [x] `asum`
   - [x] 4 acumuladores
   - [x] SIMD
