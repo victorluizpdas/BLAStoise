@@ -5,10 +5,11 @@
 #include <immintrin.h>
 #include <cmath>
 #include <algorithm>
+#include <concepts>
 
 namespace blastoise{
 
-    template <typename T>
+    template <std::floating_point  T>
     int iamax(int n,const T* x,int inc){
         if(n<=0 || inc <= 0) return 0;  
 

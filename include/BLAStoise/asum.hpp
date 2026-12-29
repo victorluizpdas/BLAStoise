@@ -3,10 +3,11 @@
 #include <immintrin.h>
 #include <type_traits>
 #include <cmath>
+#include <concepts>
 
 namespace blastoise {
 
-    template <typename T>
+    template <std::floating_point  T>
     T asum(int n, const T* x,int incx){
 
         if(incx <=0 || n <=0 )return T(0);

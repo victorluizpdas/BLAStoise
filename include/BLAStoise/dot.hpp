@@ -2,10 +2,12 @@
 
 #include <immintrin.h>
 #include <type_traits>
+#include <concepts>
+
 
 namespace blastoise{
 
-    template <typename T>
+    template <std::floating_point  T>
     T dot(int n, const T* x, int incx, const T* y, int incy){
 
         T s1 = 0, s2 = 0, s3 = 0, s4 = 0;

@@ -2,10 +2,11 @@
 
 #include <immintrin.h>
 #include <type_traits>
+#include <concepts>
 
 namespace blastoise{
     
-    template <typename T>
+    template <std::floating_point  T>
     void scal(int n,T alpha, T* x, int inc){
 
         if (n <= 0 || inc <= 0 || alpha == 1) return;

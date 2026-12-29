@@ -38,9 +38,9 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [x] SIMD
 - [x] `iamax`
   - [x] SIMD com índices
-- [ ] `nrm2`
-  - [ ] Proteção contra overflow e underflow
-  - [ ] SIMD
+- [x] `nrm2`
+  - [x] Proteção contra overflow e underflow
+  - [x] SIMD
 - [ ] `rotg`
 - [ ] `rot`
   - [ ] SIMD

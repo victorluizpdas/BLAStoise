@@ -2,10 +2,12 @@
 
 #include <immintrin.h>
 #include <type_traits>
+#include <concepts>
+
 
 namespace blastoise{
 
-    template <typename T>
+    template <std::floating_point  T>
     void axpy(int n, T alpha, const T* x, int incx, T* y, int incy){
 
         if(n<=0 || alpha == 0) return;
