@@ -23,7 +23,7 @@ namespace blastoise {
 
             __m256d mascd = _mm256_set1_pd(-0.0);
             __m256 mascf = _mm256_set1_ps(-0.0f);
-            ;
+            
 
             if constexpr (std::is_same_v<T, double>){
 

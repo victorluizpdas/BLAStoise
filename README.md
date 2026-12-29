@@ -26,7 +26,7 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 - [x] `copy`
   - [ ] Stores não temporais para vetores grandes
 - [x] `swap`
-  - [ ] SIMD explícito
+  - [x] SIMD explícito
 - [x] `dot`
   - [x] 4 acumuladores
   - [x] SIMD para `float` e `double`
@@ -36,8 +36,8 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 - [x] `asum`
   - [x] 4 acumuladores
   - [x] SIMD
-- [ ] `iamax`
-  - [ ] SIMD com índices
+- [x] `iamax`
+  - [x] SIMD com índices
 - [ ] `nrm2`
   - [ ] Proteção contra overflow e underflow
   - [ ] SIMD
