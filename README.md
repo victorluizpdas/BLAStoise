@@ -42,8 +42,8 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [x] Proteção contra overflow e underflow
   - [x] SIMD
 - [ ] `rotg`
-- [ ] `rot`
-  - [ ] SIMD
+- [x] `rot`
+  - [x] SIMD
 - [ ] `rotmg`
 - [ ] `rotm`
   - [ ] SIMD
