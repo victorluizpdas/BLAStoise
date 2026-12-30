@@ -11,3 +11,5 @@
 #include "scal.hpp"
 #include "sdsdot.hpp"
 #include "swap.hpp"
+#include "rotg.hpp"
+#include "rotm.hpp"

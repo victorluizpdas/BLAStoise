@@ -44,8 +44,8 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 - [x] `rot`
   - [x] SIMD
 - [ ] `rotmg`
-- [ ] `rotm`
-  - [ ] SIMD
+- [x] `rotm`
+  - [x] SIMD
  
 ## 2. Level 2 (matriz-vetor)
  
