@@ -21,7 +21,6 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
   - [x] SIMD explícito
   - [ ] Threads para vetores grandes
 - [x] `scal`
-  - [x] Ignorar `inc <= 0`
   - [x] SIMD explícito
 - [x] `copy`
   - [ ] Stores não temporais para vetores grandes
@@ -41,7 +40,7 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 - [x] `nrm2`
   - [x] Proteção contra overflow e underflow
   - [x] SIMD
-- [ ] `rotg`
+- [x] `rotg`
 - [x] `rot`
   - [x] SIMD
 - [ ] `rotmg`

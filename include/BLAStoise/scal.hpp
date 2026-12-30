@@ -1,8 +1,6 @@
 #pragma once
 
-#include <immintrin.h>
-#include <type_traits>
-#include <concepts>
+#include "common.hpp"
 
 namespace blastoise{
     

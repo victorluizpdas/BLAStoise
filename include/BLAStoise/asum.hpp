@@ -1,9 +1,6 @@
 #pragma once
 
-#include <immintrin.h>
-#include <type_traits>
-#include <cmath>
-#include <concepts>
+#include "common.hpp"
 
 namespace blastoise {
 
@@ -28,28 +25,32 @@ namespace blastoise {
 
             if constexpr (std::is_same_v<T, double>){
 
-                __m256d v1 = _mm256_setzero_pd(), v2 = v1;
+                __m256d v1 = _mm256_setzero_pd(), v2 = v1,v3=v1,v4=v1;
 
-                for(;i + 16 <= n; i+=16){
+                for(;i + 32 <= n; i+=32){
                     v1 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+4)));
                     v2 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+8)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+12)));
+                    v3 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+16)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+20)));
+                    v4 += _mm256_add_pd(_mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+24)),   _mm256_andnot_pd(mascd, _mm256_loadu_pd(x+i+28)));
                 }
 
                 double t[4];
-                _mm256_storeu_pd(t, _mm256_add_pd(v1, v2));
+                _mm256_storeu_pd(t, _mm256_add_pd(_mm256_add_pd(v1, v2),_mm256_add_pd(v3,v4)));
                 s1 = t[0] + t[1] + t[2] + t[3];
 
             }else if constexpr(std::is_same_v<T,float>){
 
-                __m256 v1 = _mm256_setzero_ps(), v2 = v1;
+                __m256 v1 = _mm256_setzero_ps(), v2 = v1,v3=v1,v4=v1;
 
-                for(;i + 32 <= n; i+=32){
-                    v1 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+8)));
+                for(;i + 64 <= n; i+=64){
+                    v1 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i)),      _mm256_andnot_ps(mascf,    _mm256_loadu_ps(x+i+8)));
                     v2 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+16)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+24)));
+                    v3 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+32)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+40)));
+                    v4 += _mm256_add_ps(_mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+48)),   _mm256_andnot_ps(mascf, _mm256_loadu_ps(x+i+56)));
                 }
 
                 float t[8];
-                _mm256_storeu_ps(t, _mm256_add_ps(v1, v2));
+                _mm256_storeu_ps(t, _mm256_add_ps(_mm256_add_ps(v1, v2),_mm256_add_ps(v3,v4)));
                 s1 = t[0] + t[1] + t[2] + t[3] + t[4] + t[5] + t[6] + t[7];
             }
             
