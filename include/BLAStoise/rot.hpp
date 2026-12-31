@@ -28,15 +28,15 @@ namespace blastoise{
                     y3= _mm256_loadu_pd(y+i+8);
                     y4= _mm256_loadu_pd(y+i+12);
 
-                    _mm256_storeu_pd(x+i   ,_mm256_add_pd(_mm256_mul_pd(Cd,x1),_mm256_mul_pd(Sd,y1)));
-                    _mm256_storeu_pd(x+i+4 ,_mm256_add_pd(_mm256_mul_pd(Cd,x2),_mm256_mul_pd(Sd,y2)));
-                    _mm256_storeu_pd(x+i+8 ,_mm256_add_pd(_mm256_mul_pd(Cd,x3),_mm256_mul_pd(Sd,y3)));
-                    _mm256_storeu_pd(x+i+12,_mm256_add_pd(_mm256_mul_pd(Cd,x4),_mm256_mul_pd(Sd,y4)));
+                    _mm256_storeu_pd(x+i   ,_mm256_fmadd_pd(Cd,x1,_mm256_mul_pd(Sd,y1)));
+                    _mm256_storeu_pd(x+i+4 ,_mm256_fmadd_pd(Cd,x2,_mm256_mul_pd(Sd,y2)));
+                    _mm256_storeu_pd(x+i+8 ,_mm256_fmadd_pd(Cd,x3,_mm256_mul_pd(Sd,y3)));
+                    _mm256_storeu_pd(x+i+12,_mm256_fmadd_pd(Cd,x4,_mm256_mul_pd(Sd,y4)));
 
-                    _mm256_storeu_pd(y+i   ,_mm256_sub_pd(_mm256_mul_pd(Cd,y1),_mm256_mul_pd(Sd,x1)));
-                    _mm256_storeu_pd(y+i+4 ,_mm256_sub_pd(_mm256_mul_pd(Cd,y2),_mm256_mul_pd(Sd,x2)));
-                    _mm256_storeu_pd(y+i+8 ,_mm256_sub_pd(_mm256_mul_pd(Cd,y3),_mm256_mul_pd(Sd,x3)));
-                    _mm256_storeu_pd(y+i+12,_mm256_sub_pd(_mm256_mul_pd(Cd,y4),_mm256_mul_pd(Sd,x4)));
+                    _mm256_storeu_pd(y+i   ,_mm256_fmsub_pd(Cd,y1,_mm256_mul_pd(Sd,x1)));
+                    _mm256_storeu_pd(y+i+4 ,_mm256_fmsub_pd(Cd,y2,_mm256_mul_pd(Sd,x2)));
+                    _mm256_storeu_pd(y+i+8 ,_mm256_fmsub_pd(Cd,y3,_mm256_mul_pd(Sd,x3)));
+                    _mm256_storeu_pd(y+i+12,_mm256_fmsub_pd(Cd,y4,_mm256_mul_pd(Sd,x4)));
                 }
             }else if constexpr (std::is_same_v<float,T>){
 
@@ -54,15 +54,15 @@ namespace blastoise{
                     y3= _mm256_loadu_ps(y+i+16);
                     y4= _mm256_loadu_ps(y+i+24);
 
-                    _mm256_storeu_ps(x+i   ,_mm256_add_ps(_mm256_mul_ps(Cd,x1),_mm256_mul_ps(Sd,y1)));
-                    _mm256_storeu_ps(x+i+8 ,_mm256_add_ps(_mm256_mul_ps(Cd,x2),_mm256_mul_ps(Sd,y2)));
-                    _mm256_storeu_ps(x+i+16,_mm256_add_ps(_mm256_mul_ps(Cd,x3),_mm256_mul_ps(Sd,y3)));
-                    _mm256_storeu_ps(x+i+24,_mm256_add_ps(_mm256_mul_ps(Cd,x4),_mm256_mul_ps(Sd,y4)));
+                    _mm256_storeu_ps(x+i   ,_mm256_fmadd_ps(Cd,x1,_mm256_mul_ps(Sd,y1)));
+                    _mm256_storeu_ps(x+i+8 ,_mm256_fmadd_ps(Cd,x2,_mm256_mul_ps(Sd,y2)));
+                    _mm256_storeu_ps(x+i+16,_mm256_fmadd_ps(Cd,x3,_mm256_mul_ps(Sd,y3)));
+                    _mm256_storeu_ps(x+i+24,_mm256_fmadd_ps(Cd,x4,_mm256_mul_ps(Sd,y4)));
                     
-                    _mm256_storeu_ps(y+i   ,_mm256_sub_ps(_mm256_mul_ps(Cd,y1),_mm256_mul_ps(Sd,x1)));
-                    _mm256_storeu_ps(y+i+8 ,_mm256_sub_ps(_mm256_mul_ps(Cd,y2),_mm256_mul_ps(Sd,x2)));
-                    _mm256_storeu_ps(y+i+16,_mm256_sub_ps(_mm256_mul_ps(Cd,y3),_mm256_mul_ps(Sd,x3)));
-                    _mm256_storeu_ps(y+i+24,_mm256_sub_ps(_mm256_mul_ps(Cd,y4),_mm256_mul_ps(Sd,x4)));
+                    _mm256_storeu_ps(y+i   ,_mm256_fmsub_ps(Cd,y1,_mm256_mul_ps(Sd,x1)));
+                    _mm256_storeu_ps(y+i+8 ,_mm256_fmsub_ps(Cd,y2,_mm256_mul_ps(Sd,x2)));
+                    _mm256_storeu_ps(y+i+16,_mm256_fmsub_ps(Cd,y3,_mm256_mul_ps(Sd,x3)));
+                    _mm256_storeu_ps(y+i+24,_mm256_fmsub_ps(Cd,y4,_mm256_mul_ps(Sd,x4)));
                 }
             }
         }

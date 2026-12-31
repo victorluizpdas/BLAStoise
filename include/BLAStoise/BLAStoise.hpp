@@ -13,3 +13,4 @@
 #include "swap.hpp"
 #include "rotg.hpp"
 #include "rotm.hpp"
+#include "rotmg.hpp"
