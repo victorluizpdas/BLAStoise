@@ -43,7 +43,7 @@ Provavelmente não sera tão otimizado quanto opções ja existentes mas pra apr
 - [x] `rotg`
 - [x] `rot`
   - [x] SIMD
-- [ ] `rotmg`
+- [x] `rotmg`
 - [x] `rotm`
   - [x] SIMD
  
